@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="A premium spatial digital restaurant menu.">
+<title>TableLeaf | Spatial Digital Menu</title>
+
+<style>
+:root{
+  --bg:#061712;
+  --bg2:#0b241b;
+  --glass:rgba(255,255,255,.075);
+  --glass2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.13);
+  --text:#f3fff7;
+  --muted:#a2b8aa;
+  --green:#a8f0c4;
+  --green2:#45c785;
+  --gold:#e9c77d;
+  --red:#ff8e83;
+  --radius:24px;
+  --shadow:0 24px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 5%,#164b36 0,transparent 35%),
+    radial-gradient(ellipse at 95% 30%,#173d31 0,transparent 32%),
+    radial-gradient(ellipse at 50% 100%,#0d3022 0,transparent 45%),
+    var(--bg);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--green);outline-offset:3px
+}
+button{
+  border:1px solid transparent;
+  border-radius:14px;
+  padding:11px 16px;
+  color:#062016;
+  font-weight:800;
+  background:linear-gradient(135deg,#b8f5ce,#65dca0);
+  box-shadow:0 8px 24px #45c78520;
+  transition:transform .2s,filter .2s,box-shadow .2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+button:active{transform:scale(.97)}
+button.secondary{
+  color:var(--text);
+  background:rgba(255,255,255,.07);
+  border-color:var(--line);
+  box-shadow:none
+}
+button.danger{
+  color:#ffd4cf;
+  background:rgba(255,90,80,.12);
+  border-color:rgba(255,120,110,.2);
+  box-shadow:none
+}
+button.small{padding:7px 10px;font-size:12px;border-radius:10px}
+input,select,textarea{
+  width:100%;
+  color:var(--text);
+  background:rgba(0,0,0,.18);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+  outline:none;
+}
+input::placeholder,textarea::placeholder{color:#81988a}
+select option{background:#10291f;color:white}
+input:focus,select:focus,textarea:focus{
+  border-color:#7de5ac;
+  box-shadow:0 0 0 3px #7de5ac15
+}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+}
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;margin-bottom:26px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:17px;
+  display:grid;place-items:center;font-size:25px;
+  color:#052015;
+  background:linear-gradient(135deg,#c6f7d6,#50ce91);
+  box-shadow:0 8px 30px #4ad49335
+}
+.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav button{background:transparent;color:var(--muted);box-shadow:none}
+.nav button.active{background:var(--glass2);color:var(--green);border-color:var(--line)}
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:32px;padding:clamp(24px,5vw,48px);
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  margin-bottom:24px;min-height:245px
+}
+.hero:before{
+  content:"";position:absolute;width:300px;height:300px;
+  right:-90px;top:-120px;border-radius:50%;
+  background:radial-gradient(circle,#a8f0c42a,transparent 70%);
+  pointer-events:none
+}
+.heroText{position:relative;z-index:1;max-width:650px}
+.eyebrow{
+  color:var(--gold);font-size:11px;font-weight:900;
+  letter-spacing:2.4px;text-transform:uppercase
+}
+.hero h2{
+  font-size:clamp(32px,6vw,58px);line-height:1.05;
+  letter-spacing:-2px;margin:12px 0
+}
+.hero p{color:#c2d9ca;margin:0;max-width:450px}
+.heroMark{
+  font-size:clamp(65px,12vw,120px);
+  color:#b8f5ce;opacity:.8;
+  filter:drop-shadow(0 15px 35px #45c78530);
+  animation:float 5s ease-in-out infinite
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:.75}}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.tableBanner{
+  display:inline-block;margin-top:15px;
+  padding:8px 13px;border-radius:99px;
+  background:#a8f0c418;border:1px solid #a8f0c430;
+  color:var(--green);font-size:13px;font-weight:800
+}
+.menuTools{display:flex;gap:12px;align-items:center;margin:22px 0}
+.menuTools input{flex:1;min-width:0}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 13px;border-radius:99px;
+  border:1px solid var(--line);background:var(--glass);
+  color:var(--green);font-size:12px;font-weight:800;
+  white-space:nowrap
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;border:1px solid var(--line);
+  background:var(--glass);color:var(--muted);
+  border-radius:99px;padding:9px 16px;font-size:13px;
+  box-shadow:none
+}
+.chip.active{color:#052015;background:var(--green);border-color:transparent}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 16px}
+.sectionHead h3{margin:0;font-size:21px;letter-spacing:-.5px}
+.sectionHead p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.food{
+  position:relative;overflow:hidden;border-radius:25px;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  border:1px solid var(--line);
+  box-shadow:0 15px 40px #0002;
+  display:flex;flex-direction:column;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  animation:appear .5s both
+}
+.food:hover{
+  transform:translateY(-6px);
+  border-color:#a8f0c450;
+  box-shadow:0 25px 55px #0003
+}
+.foodImg{
+  height:180px;position:relative;overflow:hidden;
+  display:grid;place-items:center;font-size:55px;
+  background:linear-gradient(135deg,#193b2b,#244c36)
+}
+.foodImg:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#071b16aa,transparent 55%);
+  pointer-events:none
+}
+.foodImg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.food:hover .foodImg img{transform:scale(1.06)}
+.foodBody{padding:17px;display:flex;flex-direction:column;flex:1}
+.foodTitle{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.foodTitle h4{margin:0;font-size:17px;line-height:1.3}
+.price{color:var(--green);font-weight:900;white-space:nowrap}
+.foodBody p{color:var(--muted);font-size:13px;margin:10px 0 14px;flex:1}
+.tag{
+  display:inline-block;border-radius:7px;padding:4px 8px;
+  font-size:10px;font-weight:900;letter-spacing:.3px;
+  color:#b8f5ce;background:#a8f0c418
+}
+.tag.nonveg{color:#ffb5a9;background:#ff8e8318}
+.tag.off{color:#bdc7bf;background:#ffffff10}
+.addBtn{width:100%;margin-top:auto}
+.addBtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.empty{
+  grid-column:1/-1;padding:45px 20px;text-align:center;
+  border:1px dashed var(--line);border-radius:20px;color:var(--muted)
+}
+.panel{padding:22px;border-radius:24px;margin-bottom:18px}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel h3{margin:0;font-size:19px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+.field label{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.7px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.notice{
+  border:1px solid #e9c77d30;background:#e9c77d0d;
+  color:#e9d6a9;border-radius:15px;padding:14px;
+  font-size:13px;margin-bottom:18px
+}
+.adminRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.adminRow:last-child{border:0}
+.rowActions{display:flex;gap:7px;flex-wrap:wrap}
+.tableGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.tableCard{padding:17px;border-radius:20px;text-align:center;border:1px solid var(--line);background:#ffffff08}
+.tableCard strong{display:block}
+.qrBox{display:grid;place-items:center;min-height:130px;margin:12px 0;background:white;border-radius:12px;padding:10px}
+.qrBox canvas,.qrBox img{max-width:100%;height:auto}
+.tableCard .muted{font-size:11px;word-break:break-all;color:var(--muted)}
+.cartPanel{
+  position:sticky;bottom:12px;z-index:5;
+  border-radius:23px;padding:16px;margin:25px 0;
+  background:rgba(8,31,22,.9);
+  border:1px solid #a8f0c435;
+  box-shadow:0 20px 60px #0006;
+  backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)
+}
+.cartHead,.cartFoot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cartHead strong{font-size:16px}
+.cartItems{display:grid;gap:9px;margin:12px 0}
+.cartLine{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.qtyTools{display:flex;align-items:center;gap:7px}
+.qtyTools button{padding:4px 9px;border-radius:8px}
+.cartTotal{font-size:20px;font-weight:900;color:var(--green)}
+.muted{color:var(--muted)}
+.modal{
+  position:fixed;inset:0;z-index:20;
+  display:grid;place-items:center;padding:15px;
+  background:#020b07b8;backdrop-filter:blur(12px)
+}
+.modalBox{
+  width:min(540px,100%);max-height:90vh;overflow:auto;
+  padding:23px;border-radius:25px;
+  background:#10271d;border:1px solid var(--line);box-shadow:var(--shadow)
+}
+.modalHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.modalHead h3{margin:0}
+.modalClose{padding:7px 12px}
+.hidden{display:none!important}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+#qrPrintPanel{display:none}
+@media print{
+  body{background:white;color:#111}
+  body *{visibility:hidden}
+  #qrPrintPanel,#qrPrintPanel *{visibility:visible}
+  #qrPrintPanel{display:block!important;position:absolute;inset:0;width:100%;color:#111}
+  .printGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .printCard{border:1px solid #bbb;padding:15px;text-align:center;break-inside:avoid}
+  .printCard canvas,.printCard img{width:130px!important;height:130px!important}
+  .printCard p{font-size:11px;word-break:break-all}
+}
+@media(max-width:800px){
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .foodImg{height:145px}
+  .hero{min-height:210px}
+}
+@media(max-width:520px){
+  .wrap{padding:13px}
+  .top{align-items:flex-start;flex-direction:column}
+  .hero{padding:24px;border-radius:25px}
+  .hero h2{letter-spacing:-1.2px}
+  .heroMark{font-size:58px}
+  .menuTools{gap:8px}
+  .menuTools .badge{display:none}
+  .grid3{gap:9px}
+  .food{border-radius:18px}
+  .foodImg{height:115px;font-size:40px}
+  .foodBody{padding:11px}
+  .foodTitle h4{font-size:14px}
+  .price{font-size:14px}
+  .foodBody p{font-size:12px}
+  .addBtn{font-size:12px;padding:9px 7px}
+  .panel{padding:15px}
+  .grid2{grid-template-columns:1fr}
+  .cartFoot{align-items:flex-end}
+  .cartFoot button{padding:10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">❋</div>
+    <div>
+      <h1 id="brandTitle">TableLeaf Menu</h1>
+      <p>Scan • Browse • Enjoy</p>
+    </div>
+  </div>
+  <nav class="nav">
+    <button id="customerTab" class="active" onclick="showView('customer')">Menu</button>
+    <button id="adminTab" onclick="showView('admin')">Manage</button>
+  </nav>
+</header>
+
+<section id="customerView">
+  <section class="hero glass">
+    <div class="heroText">
+      <div class="eyebrow">✦ Freshly served</div>
+      <h2 id="hotelTitle">Your Hotel Name</h2>
+      <p id="hotelSubtitle">Good food. Warm hospitality.</p>
+      <div id="tableBanner" class="tableBanner hidden"></div>
+    </div>
+    <div class="heroMark">✿</div>
+  </section>
+
+  <div class="menuTools">
+    <input id="searchBox" placeholder="⌕  Search delicious dishes..." oninput="renderMenu()">
+    <span class="badge"><span class="dot"></span> Digital Menu</span>
+  </div>
+
+  <div id="categoryChips" class="chips"></div>
+
+  <div class="sectionHead">
+    <div>
+      <h3>Explore the menu</h3>
+      <p>Made with care, served with love.</p>
+    </div>
+  </div>
+
+  <div id="menuGrid" class="grid3"></div>
+
+  <section id="cartPanel" class="cartPanel hidden">
+    <div class="cartHead">
+      <strong>🛒 Your order</strong>
+      <span class="muted" id="cartCount">0 items</span>
+    </div>
+    <div id="cartItems" class="cartItems"></div>
+    <div class="cartFoot">
+      <div>
+        <div class="muted" style="font-size:12px">Order total</div>
+        <div id="cartTotal" class="cartTotal">₹0</div>
+      </div>
+      <button onclick="sendWhatsAppOrder()">Order on WhatsApp ↗</button>
+    </div>
+  </section>
+
+  <div class="footer">Please ask our staff for assistance • Thank you for visiting</div>
+</section>
+
+<section id="adminView" class="hidden">
+  <div class="notice">
+    <b>Local demo:</b> Menu changes are saved only in this browser.
+    For customers on other phones to see updates, connect a shared database
+    such as Firebase or Supabase. This demo does not have secure admin login.
+  </div>
+
+  <section class="panel glass">
+    <div class="panelHead">
+      <h3>Hotel profile</h3>
+      <button class="small" onclick="saveProfile()">Save profile</button>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>HOTEL / RESTAURANT NAME</label>
+        <input id="hotelNameInput" placeholder="e.g. Shankar Hotel">
+      </div>
+      <div class="field">
+        <label>TAGLINE</label>
+        <input id="taglineInput" placeholder="Good food. Warm hospitality.">
+      </div>
+      <div class="field">
+        <label>CONTACT / PHONE</label>
+        <input id="phoneInput" placeholder="Optional">
+      </div>
+      <div class="field">
+        <label>LOGO IMAGE URL</label>
+        <input id="logoInput" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label>WHATSAPP ORDER NUMBER</label>
+        <input id="whatsappInput" inputmode="numeric" placeholder="10-digit Indian number">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel glass">
+    <div class="panelHead">
+      <h3>Menu items</h3>
+      <button onclick="openFoodModal()">＋ Add item</button>
+    </div>
+    <div id="adminFoodList"></div>
+  </section>
+
+  <section class="panel glass">
+    <div class="panelHead">
+      <h3>Table QR codes</h3>
+      <button onclick="addTable()">＋ Add table</button>
+    </div>
+    <p class="muted">Each QR opens the menu and identifies its table.</p>
+    <div class="field">
+      <label>PUBLIC MENU WEBSITE URL</label>
+      <input id="baseUrlInput" placeholder="https://yourname.github.io/your-menu/">
+    </div>
+    <div class="rowActions" style="margin-bottom:16px">
+      <button class="secondary" onclick="saveBaseUrl()">Save website URL</button>
+      <button onclick="printAllQR()">Print all QR cards</button>
+    </div>
+    <div id="tableGrid" class="tableGrid"></div>
+  </section>
+
+  <section class="panel glass">
+    <div class="panelHead"><h3>Backup / restore</h3></div>
+    <p class="muted">Export your menu and tables as a JSON backup.</p>
+    <div class="rowActions">
+      <button class="secondary" onclick="exportData()">Export backup</button>
+      <button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button>
+      <button class="danger" onclick="resetData()">Reset demo</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" class="hidden" onchange="importData(event)">
+  </section>
+</section>
+
+<section id="qrPrintPanel">
+  <h2 id="printHotelName"></h2>
+  <div id="printGrid" class="printGrid"></div>
+</section>
+
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modalBox">
+    <div class="modalHead">
+      <h3 id="modalTitle">Add menu item</h3>
+      <button class="secondary modalClose" onclick="closeModal()">✕</button>
+    </div>
+    <form id="foodForm" onsubmit="saveFood(event)">
+      <input type="hidden" id="foodId">
+      <div class="field">
+        <label>FOOD NAME</label>
+        <input id="foodName" required maxlength="80">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>PRICE (₹)</label>
+          <input id="foodPrice" type="number" min="0" step="0.01" required>
+        </div>
+        <div class="field">
+          <label>CATEGORY</label>
+          <input id="foodCategory" required placeholder="Breakfast, Lunch...">
+        </div>
+      </div>
+      <div class="field">
+        <label>DESCRIPTION</label>
+        <textarea id="foodDesc" rows="2" maxlength="220"></textarea>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>TYPE</label>
+          <select id="foodType">
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>IMAGE URL</label>
+          <input id="foodImage" placeholder="https://...">
+        </div>
+      </div>
+      <div class="field">
+        <label>AVAILABILITY</label>
+        <select id="foodAvailable">
+          <option value="true">Available</option>
+          <option value="false">Sold out</option>
+        </select>
+      </div>
+      <button type="submit" style="width:100%">Save menu item</button>
+    </form>
+  </div>
+</div>
+
+<div class="footer">TableLeaf Spatial Menu • Crafted for a better dining experience</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+
+const STORAGE_KEY = "tableleaf_menu_stage12_v1";
+
+const defaultData = {
+  profile:{
+    name:"Your Hotel Name",
+    tagline:"Good food. Warm hospitality.",
+    phone:"",
+    logo:"",
+    whatsapp:"9692394982"
+  },
+  baseUrl:location.href.split("?")[0].split("#")[0],
+  foods:[
+    {id:"f1",name:"Masala Dosa",price:80,category:"Breakfast",desc:"Crispy dosa served with chutney and sambar.",type:"veg",image:"",available:true},
+    {id:"f2",name:"Veg Thali",price:120,category:"Lunch",desc:"A comforting traditional meal.",type:"veg",image:"",available:true},
+    {id:"f3",name:"Paneer Curry",price:150,category:"Main Course",desc:"Paneer in a rich, aromatic gravy.",type:"veg",image:"",available:true},
+    {id:"f4",name:"Chicken Curry",price:180,category:"Main Course",desc:"House-style chicken curry.",type:"nonveg",image:"",available:true},
+    {id:"f5",name:"Tea",price:15,category:"Drinks",desc:"Freshly brewed hot tea.",type:"veg",image:"",available:true},
+    {id:"f6",name:"Gulab Jamun",price:40,category:"Dessert",desc:"Sweet, soft and served warm.",type:"veg",image:"",available:true}
+  ],
+  tables:[
+    {id:"t1",name:"Table 1"},
+    {id:"t2",name:"Table 2"},
+    {id:"t3",name:"Table 3"},
+    {id:"t4",name:"Table 4"}
+  ]
+};
+
+function clone(obj){return JSON.parse(JSON.stringify(obj))}
+
+function loadData(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const saved=JSON.parse(raw);
+      if(saved.profile && Array.isArray(saved.foods) && Array.isArray(saved.tables)){
+        saved.profile.whatsapp=saved.profile.whatsapp||"9692394982";
+        return saved;
+      }
+    }
+  }catch(error){console.warn("Could not load saved menu",error)}
+  return clone(defaultData);
+}
+
+let data=loadData();
+let activeCategory="All";
+let cart={};
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify
