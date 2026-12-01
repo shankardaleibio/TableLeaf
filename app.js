@@ -5,7 +5,7 @@ const DB_NAME = "TableLeafDB";
 const DB_STORE = "appState";
 const ADMIN_SESSION_KEY = "tableleaf_admin_unlocked";
 // SHA-256 hash of "Shankar@2006"
-const ADMIN_PASSWORD_HASH = "e7a348870e927846200c119e96b94c79ec72f75567b7f27a153a5ab28f3d85be";
+const ADMIN_PASSWORD_HASH = "c0f9bf1b2cad8f183dc315c8283bbd698fec674feb784fe7d9caf87ed6d49191";
 
 const DEFAULT_DATA = {
   profile: {
