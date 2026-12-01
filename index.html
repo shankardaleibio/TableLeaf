@@ -556,4 +556,15 @@ let cart={};
 
 function save(){
   try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify
+    localStorage.setItem(STORAGE_KEY,JSON.stringifyfunction save(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  }catch(error){
+    console.error("Could not save menu:", error);
+    alert("Unable to save data. Please check your browser storage.");
+    return false;
+  }
+    }
+                         
+                         
