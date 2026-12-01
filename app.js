@@ -3,6 +3,9 @@
 const STORAGE_KEY = "tableleaf_pwa_v2";
 const DB_NAME = "TableLeafDB";
 const DB_STORE = "appState";
+const ADMIN_SESSION_KEY = "tableleaf_admin_unlocked";
+// SHA-256 hash of "Shankar@2006"
+const ADMIN_PASSWORD_HASH = "e7a348870e927846200c119e96b94c79ec72f75567b7f27a153a5ab28f3d85be";
 
 const DEFAULT_DATA = {
   profile: {
@@ -34,6 +37,14 @@ let activeCategory = "All";
 let activeDiet = "all";
 let cart = {};
 let drawerOpen = false;
+let isAdminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+
+/* ---------- PASSWORD HASHING ---------- */
+async function sha256(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
 
 /* ---------- INDEXEDDB + LOCALSTORAGE PERSISTENCE ---------- */
 function openIDB() {
@@ -134,8 +145,13 @@ function getTableParam() {
   return new URLSearchParams(window.location.search).get("table");
 }
 
-/* ---------- VIEW NAVIGATION ---------- */
+/* ---------- VIEW & PASSWORD GATE ---------- */
 function switchView(view) {
+  if (view === "admin" && !isAdminUnlocked) {
+    openAuthModal();
+    return;
+  }
+
   const isCustomer = view === "customer";
   document.getElementById("customerView").classList.toggle("hidden", !isCustomer);
   document.getElementById("adminView").classList.toggle("hidden", isCustomer);
@@ -146,6 +162,51 @@ function switchView(view) {
 
   if (!isCustomer) renderAdmin();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openAuthModal() {
+  document.getElementById("authError").classList.add("hidden");
+  const input = document.getElementById("adminPasswordInput");
+  input.value = "";
+  document.getElementById("authModal").classList.remove("hidden");
+  setTimeout(() => input.focus(), 50);
+}
+
+function closeAuthModal() {
+  document.getElementById("authModal").classList.add("hidden");
+}
+
+async function verifyAdminPassword(e) {
+  e.preventDefault();
+  const entered = document.getElementById("adminPasswordInput").value;
+  let valid = false;
+
+  if (window.crypto && window.crypto.subtle) {
+    const hash = await sha256(entered);
+    valid = hash === ADMIN_PASSWORD_HASH;
+  } else {
+    valid = entered === "Shankar@2006";
+  }
+
+  if (valid) {
+    isAdminUnlocked = true;
+    sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+    document.getElementById("adminTab").textContent = "Manage 🔓";
+    closeAuthModal();
+    switchView("admin");
+    showToast("Manage section unlocked");
+  } else {
+    document.getElementById("authError").classList.remove("hidden");
+    document.getElementById("adminPasswordInput").select();
+  }
+}
+
+function lockAdmin() {
+  isAdminUnlocked = false;
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  document.getElementById("adminTab").textContent = "Manage 🔒";
+  switchView("customer");
+  showToast("Manage section locked");
 }
 
 /* ---------- CUSTOMER MENU RENDERING ---------- */
@@ -742,6 +803,9 @@ if ("serviceWorker" in navigator) {
 
 (async function init() {
   await loadState();
+  if (isAdminUnlocked) {
+    document.getElementById("adminTab").textContent = "Manage 🔓";
+  }
   renderProfile();
   renderMenu();
   renderCart();

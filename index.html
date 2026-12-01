@@ -24,7 +24,7 @@
     </div>
     <nav class="nav-tabs" role="tablist">
       <button id="customerTab" class="tab-btn active" role="tab" aria-selected="true" onclick="switchView('customer')">Menu</button>
-      <button id="adminTab" class="tab-btn" role="tab" aria-selected="false" onclick="switchView('admin')">Manage</button>
+      <button id="adminTab" class="tab-btn" role="tab" aria-selected="false" onclick="switchView('admin')">Manage 🔒</button>
     </nav>
   </header>
 
@@ -100,8 +100,11 @@
 
   <!-- ADMIN / MANAGE VIEW -->
   <section id="adminView" class="hidden">
-    <div class="notice-banner">
-      <strong>⚡ Local-First Mode:</strong> Menu &amp; QR changes are saved automatically in your browser (IndexedDB/LocalStorage). Use <b>Export JSON Backup</b> below before clearing browser data, or host on GitHub Pages to share your live menu URL.
+    <div class="notice-banner" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>⚡ Local-First Mode:</strong> Menu &amp; QR changes are saved in this browser. Use <b>Export JSON Backup</b> before clearing browser data.
+      </div>
+      <button class="btn-danger btn-sm" onclick="lockAdmin()">🔒 Lock Manage</button>
     </div>
 
     <!-- HOTEL PROFILE -->
@@ -195,6 +198,25 @@
     <p class="print-sub">Scan with your phone camera to view the menu &amp; order</p>
     <div id="printGrid" class="print-grid"></div>
   </section>
+</div>
+
+<!-- MANAGE PASSWORD MODAL -->
+<div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="modal-box glass" style="max-width:400px">
+    <div class="modal-head">
+      <h3 id="authModalTitle">🔒 Staff Access Required</h3>
+      <button class="btn-secondary btn-sm" onclick="closeAuthModal()">✕</button>
+    </div>
+    <p class="muted" style="margin-bottom:14px">Enter the admin password to open the Manage section.</p>
+    <form onsubmit="verifyAdminPassword(event)">
+      <div class="field">
+        <label for="adminPasswordInput">PASSWORD</label>
+        <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="Enter password">
+        <div id="authError" class="hidden" style="color:#fca5a5;font-size:12px;margin-top:6px">Incorrect password. Try again.</div>
+      </div>
+      <button type="submit" class="btn-primary full-width">Unlock Manage</button>
+    </form>
+  </div>
 </div>
 
 <!-- ADD/EDIT DISH MODAL -->
